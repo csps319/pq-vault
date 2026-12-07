@@ -1,0 +1,10 @@
+{
+  "name": "pq-vault",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @pm/extension dev",
+    "build": "pnpm --filter @pm/extension build",
+    "typecheck": "pnpm --filter @pm/extension compile"
+  },
+  "engines": { "node": ">=22" }
+}
