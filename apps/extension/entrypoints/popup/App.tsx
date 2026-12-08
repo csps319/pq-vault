@@ -3,7 +3,7 @@ import { useState } from "react";
 type VaultState = "locked" | "unlocked";
 
 function App() {
-  const [state] = useState<VaultState>("open");
+  const [state] = useState<VaultState>("locked");
 
   return (
     <main style={{ padding: 24, width: 280, fontFamily: "system-ui" }}>
