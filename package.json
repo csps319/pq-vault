@@ -1,6 +1,7 @@
 {
   "name": "pq-vault",
   "private": true,
+  "packageManager": "pnpm@12.26.0", 
   "scripts": {
     "dev": "pnpm --filter @pm/extension dev",
     "build": "pnpm --filter @pm/extension build",
