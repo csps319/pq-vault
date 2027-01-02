@@ -1,22 +1,16 @@
 import { useEffect, useState } from "react";
+import CreateVault from "./CreateVault";
 import type { Request, Response } from "@/lib/messages";
 
-function send(message: Request): Promise<Response> {
-  return browser.runtime.sendMessage(message);
-}
+type State = "loading" | "no-vault" | "locked" | "unlocked" | "error";
 
 function App() {
-  const [status, setStatus] = useState("checking...");
+  const [state, setState] = useState<State>("loading");
 
   async function refresh() {
-    const response = await send({ type: "status" });
-    setStatus(response.ok ? response.state : `error: ${response.error}`);
-  }
-
-  async function createTestVault() {
-    setStatus("creating (about half a second)...");
-    const response = await send({ type: "create", password: "test-only-password-123" });
-    setStatus(response.ok ? response.state : `error: ${response.error}`);
+    const request: Request = { type: "status" };
+    const response: Response = await browser.runtime.sendMessage(request);
+    setState(response.ok ? response.state : "error");
   }
 
   useEffect(() => {
@@ -24,12 +18,13 @@ function App() {
   }, []);
 
   return (
-    <main style={{ padding: 24, width: 280, fontFamily: "system-ui" }}>
+    <main style={{ padding: 16, width: 320, fontFamily: "system-ui" }}>
       <h1 style={{ fontSize: 20, margin: 0 }}>pq-vault</h1>
-      <p>Vault status: {status}</p>
-      <button onClick={createTestVault} style={{ width: "100%", padding: 8 }}>
-        Create test vault
-      </button>
+      {state === "loading" && <p>Loading...</p>}
+      {state === "no-vault" && <CreateVault onCreated={refresh} />}
+      {state === "locked" && <p>Vault locked 🔒 (unlock screen coming in part 3)</p>}
+      {state === "unlocked" && <p>Vault unlocked (vault screens coming in part 4)</p>}
+      {state === "error" && <p>Something went wrong. Try reopening the popup.</p>}
     </main>
   );
 }
