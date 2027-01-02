@@ -15,6 +15,10 @@ async function handle(message: Request): Promise<Response> {
       return { ok: true, state: stored.vault ? "locked" : "no-vault" };
     }
     case "create": {
+      const existing = await browser.storage.local.get("vault");
+      if (existing.vault) {
+        return { ok: false, error: "A vault already exists" };
+      }
       const { text } = await createVaultFile(message.password);
       await browser.storage.local.set({ vault: text });
       return { ok: true, state: "unlocked" };
